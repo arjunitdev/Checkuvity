@@ -1,99 +1,62 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-*.so
-*.egg-info/
-.pytest_cache/
-.mypy_cache/
-
-# Environments and secrets
+# Secrets. .env.example is the one env file that belongs in git.
 .env
 .env.*
-.venv/
-venv/
-
-# Logs and temp
-*.log
-*.tmp
-*.swp
-*.bak
-
-# Node/Frontend
-node_modules/
-frontend/node_modules/
-frontend/dist/
-frontend/build/
-
-# Build and bundle outputs
-build/
-dist/
-web/assets/
-public/assets/
-latest_bundle.zip
-test_download.zip
-
-# Certificates and binaries
-certs/*.pem
-artifacts/
-*.exe
-
-# IDE/Editor
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+*.env
+!.env.example
+config.json.local
 
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.egg-info/
 .Python
+.pytest_cache/
+.mypy_cache/
 .venv/
 venv/
 ENV/
 env/
 
-# Certificates and keys (sensitive)
-certs/*.key.pem
+# Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+
+# Build output copied in for Flask to serve (see README, "Run it locally")
+web/assets/
+build/
+dist/
+public/assets/
+
+# Downloaded bundles from manual testing
+latest_bundle.zip
+test_download.zip
+
+# Keys, certificates and signing artifacts from the older exe-signing work
 certs/*.pem
+certs/*.key.pem
 !certs/*.cnf
-
-# Artifacts
-artifacts/unsigned/*.exe
-artifacts/signed/*.exe
-artifacts/*/*.sha256.txt
-artifacts/*/*.json
-artifacts/*/*.chain.pem
-artifacts/*/*.verify.json
-
-# HSM tokens
+artifacts/
 hsm/*.db
 hsm/tokens/
+*.exe
+*.archive
 
-# IDE
+# Editors and OS
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
-
-# OS
 .DS_Store
 Thumbs.db
 
-# Logs
+# Logs and temp files
 *.log
+*.tmp
+*.bak
 
-# Config (may contain secrets)
-config.json.local
-.env
-*.env
-
-# Archived EXE code
-*.archive
-
+# Vercel
 .vercel
-.env*.local
