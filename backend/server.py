@@ -25,7 +25,7 @@ from werkzeug.exceptions import NotFound, Unauthorized
 
 
 try:
-    from demo_server.config import (
+    from backend.config import (
         DEFAULT_DEMO_USER_ID,
         DEFAULT_HOST,
         DEFAULT_PORT,
@@ -37,10 +37,10 @@ try:
 except ImportError:
     fallback_project_root = Path(__file__).resolve().parent.parent
     sys.path.insert(0, str(fallback_project_root))
-    sys.path.insert(0, str(fallback_project_root / "demo_server"))
+    sys.path.insert(0, str(fallback_project_root / "backend"))
     sys.path.insert(0, str(fallback_project_root / "build_scripts"))
     sys.path.insert(0, str(fallback_project_root / "security_service"))
-    from demo_server.config import (
+    from backend.config import (
         DEFAULT_DEMO_USER_ID,
         DEFAULT_HOST,
         DEFAULT_PORT,
@@ -60,7 +60,7 @@ if env_path.exists():
 
 for extra_path in (
     PROJECT_ROOT,
-    PROJECT_ROOT / "demo_server",
+    PROJECT_ROOT / "backend",
     PROJECT_ROOT / "build_scripts",
     PROJECT_ROOT / "security_service",
 ):
