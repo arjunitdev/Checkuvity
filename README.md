@@ -17,8 +17,14 @@
   <img src="docs/images/system-design.png" alt="System design: the browser sends files to a Flask API, which hashes and signs each one with a fresh RSA key, stores the result in memory or Supabase, and returns a zip with the file, its signature and the public key. A recipient checks the zip with OpenSSL." width="900"/>
 </p>
 
+<h3 align="center">Demo video</h3>
+
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=t_fUJcdVEUk"><b>&#9654; Watch the demo video</b></a>
+  <a href="https://www.youtube.com/watch?v=t_fUJcdVEUk">
+    <img src="https://img.youtube.com/vi/t_fUJcdVEUk/hqdefault.jpg" alt="Checkuvity demo video on YouTube. Click to play." width="640"/>
+  </a>
+  <br/>
+  <a href="https://www.youtube.com/watch?v=t_fUJcdVEUk"><b>&#9654; Watch the demo on YouTube</b></a>
 </p>
 
 ## Contents
