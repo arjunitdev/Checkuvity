@@ -56,6 +56,10 @@ Say you're sending `notes.txt` to a friend and they want to know it's exactly wh
 
    Change one character in `notes.txt` and the same command says `Verification failure`.
 
+<p align="center">
+  <img width="579" height="718" alt="image" src="https://github.com/user-attachments/assets/9b24fd54-2487-46f7-9a05-c8b29702190a" />
+</p>
+
 This repo is the signing side. The companion repo,
 [Checkuvity-Verify](https://github.com/arjunitdev/Checkuvity-Verify), scores a file's
 trust and has two AI agents explain the score in plain language. The
