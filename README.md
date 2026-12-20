@@ -6,8 +6,6 @@
 </p>
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=t_fUJcdVEUk"><b>Watch the demo</b></a>
-  &nbsp;·&nbsp;
   <a href="docs/architecture.md">How it works</a>
   &nbsp;·&nbsp;
   <a href="docs/api.md">API</a>
@@ -17,6 +15,10 @@
 
 <p align="center">
   <img src="docs/images/system-design.png" alt="System design: the browser sends files to a Flask API, which hashes and signs each one with a fresh RSA key, stores the result in memory or Supabase, and returns a zip with the file, its signature and the public key. A recipient checks the zip with OpenSSL." width="900"/>
+</p>
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=t_fUJcdVEUk"><b>&#9654; Watch the demo video</b></a>
 </p>
 
 ## Contents
