@@ -24,6 +24,8 @@ After uploading a file, you get:
 - **Original file** - Your uploaded content
 - **Metadata** - Hashes, timestamps, version info
 
+<img width="579" height="718" alt="image" src="https://github.com/user-attachments/assets/9b24fd54-2487-46f7-9a05-c8b29702190a" />
+
 ### Real-World Use Case
 
 **Scenario:** You're distributing software or documents and need to prove authenticity.
