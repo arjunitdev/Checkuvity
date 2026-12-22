@@ -13,10 +13,6 @@
   <a href="https://github.com/arjunitdev/Checkuvity-Verify">Checkuvity-Verify</a>
 </p>
 
-<p align="center">
-  <img src="docs/images/system-design.png" alt="System design: the browser sends files to a Flask API, which hashes and signs each one with a fresh RSA key, stores the result in memory or Supabase, and returns a zip with the file, its signature and the public key. A recipient checks the zip with OpenSSL." width="900"/>
-</p>
-
 <h3 align="center">Demo video</h3>
 
 <p align="center">

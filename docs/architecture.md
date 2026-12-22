@@ -7,8 +7,6 @@ why it's built this way, and what doesn't work yet.
 Everything here was checked against the code on the `main` branch as of 2026-12-20.
 If the code and this page ever disagree, trust the code and fix the page.
 
-![Checkuvity system design: browser, Flask API, demo store, Supabase, security scoring, bundle and recipient](images/system-design.png)
-
 ## The parts
 
 | Part | Folder | Job |

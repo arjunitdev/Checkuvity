@@ -76,5 +76,5 @@ a file, add its line here.
 | `architecture.md` | How the system works, the data model, scoring, security, design decisions and known gaps. |
 | `api.md` | Every route with its method, body and which mode it works in. |
 | `files.md` | This page. |
-| `images/system-design.png`, `images/signing-pipeline.png` | The diagrams in the README. |
+| `images/signing-pipeline.png` | The signing steps diagram in the README. |
 | `images/make_diagrams.py` | Draws those two pictures. Edit a label, rerun, commit the PNGs. |
