@@ -6,9 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/architecture.md">How it works</a>
-  &nbsp;·&nbsp;
-  <a href="docs/api.md">API</a>
+  <a href="#how-it-works">How it works</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/arjunitdev/Checkuvity-Verify">Checkuvity-Verify</a>
 </p>
@@ -77,9 +75,6 @@ or Supabase, picked on the first request that needs it.
 - **Security scoring**, [`security_service/`](security_service): re-checks a stored file
   and scores it from 0 to 100. It runs inside the Flask process and loads on first use.
 
-The full walkthrough, with the data model, scoring rules and design decisions, is in
-[docs/architecture.md](docs/architecture.md).
-
 ## One file, start to finish
 
 ```mermaid
@@ -133,8 +128,7 @@ sha256sum public_key.pem   # should match public_key_hash from the API
 
 ## What it can't do yet
 
-Knowing the limits up front saves you a debugging session. Details for each are in
-[Known gaps](docs/architecture.md#known-gaps).
+Knowing the limits up front saves you a debugging session.
 
 - **Supabase mode and scoring don't start.** They import `build_scripts/supabase_client.py`,
   which left this repo in December 2025, so the server always runs in demo mode.
@@ -168,14 +162,12 @@ checkuvity/
 │   └── tools/           signature checks, trust registry, email alerts
 ├── supabase/            schema.sql and numbered migrations
 ├── web/                 where Flask serves the built web app from
-├── docs/                architecture, API, a line on every file, diagrams
-├── AGENTS.md            rules for coding agents
+├── docs/images/         the signing steps diagram
 └── .env.example         every setting the server reads
 ```
 
 `backend/` used to be called `demo_server/`. It's the only API server and it runs in
 both modes, so the old name sent people looking for a "real" server that doesn't exist.
-[docs/files.md](docs/files.md) has one line on every file.
 
 ## Run it locally
 
@@ -201,8 +193,6 @@ tab. On Windows, activate the venv with `.venv\Scripts\Activate.ps1`.
 
 The web app calls `/api` on the same origin it was loaded from, so serve it through
 Flask as above. The Vite dev server (`npm run dev`, port 3000) has no proxy to the API.
-
-To use the API without the web app, see the curl examples in [docs/api.md](docs/api.md).
 
 ## Supabase mode
 
