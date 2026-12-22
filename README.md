@@ -91,9 +91,10 @@ sequenceDiagram
     API->>API: SHA-256, new RSA-2048 key, sign
     API->>Store: Save hashes, signature, public key
     Note over API: Private key is dropped here
-    You->>UI: Download
+    You->>UI: Click Download
     UI->>API: GET /api/files/1/download
-    API-->>You: notes_bundle.zip
+    API-->>UI: notes_bundle.zip
+    UI-->>You: Save notes_bundle.zip
     You->>Friend: Send the zip
     Friend->>Friend: openssl dgst -verify
 ```
