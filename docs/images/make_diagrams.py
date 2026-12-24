@@ -1,4 +1,4 @@
-"""Draws docs/images/system-design.png and signing-pipeline.png.
+"""Draws docs/images/signing-pipeline.png, the diagram in the README.
 
 The pictures are code so they stay accurate: change a label here and rerun.
 Needs Pillow and the Inter font.  Run from the repo root:
@@ -66,29 +66,7 @@ def save(im, name):
     w,h=im.size; im=im.resize((w*3//4, h*3//4), Image.LANCZOS)  # 1.5x of layout size
     im.save(os.path.join(OUT,name), optimize=True); print(name, im.size, os.path.getsize(os.path.join(OUT,name)))
 
-# ---------- 1. System design ----------
-W,H=1200,760
-im,d=canvas(W,H)
-header(d,"Checkuvity: how a file gets signed","One request in, one zip out. The private key never leaves the request that made it.",W)
-box(d,40,120,220,150,"Browser",["Home tab: drop .txt files","Files tab: list, download,","history, delete"],pal="gray",tag="frontend/")
-box(d,350,120,330,290,"Flask API",["`POST /api/files","  1. SHA-256 of the bytes","  2. new RSA-2048 key pair","  3. sign bytes (PKCS#1 v1.5)","  4. post_signature_hash","  5. drop the private key","`GET  /api/files/:id/download","  zip: file + .sig + .pem"],pal="blue",tag="backend/server.py")
-box(d,40,320,220,150,"Demo store",["Python dicts in memory","DEMO_MODE=true (default)","Gone on restart"],pal="green",tag="default")
-box(d,350,480,330,150,"Supabase",["Postgres: files, file_versions,","trusted_public_keys, security_verifications","Storage bucket for file bodies"],pal="violet",tag="supabase/", dashed=True)
-box(d,750,480,410,150,"Security scoring",["Scores a stored file 0 to 100","signature, key trust, hash match,","timestamp, threat checks"],pal="amber",tag="security_service/", dashed=True)
-box(d,750,120,200,170,"Bundle .zip",["`notes.txt","`notes.sig","`public_key.pem"],pal="blue",tag="what you get")
-box(d,990,120,170,170,"Recipient",["Checks it with","plain OpenSSL,","no Checkuvity"],pal="gray",tag="anyone")
-arrow(d,[(260,195),(350,195)],"/api/*",loff=(0,-28))
-arrow(d,[(350,395),(260,395)],"in memory",loff=(0,-28))
-arrow(d,[(515,410),(515,480)],"DEMO_MODE=false",dashed=True,loff=(0,-12))
-arrow(d,[(680,555),(750,555)],"scores",dashed=True,loff=(0,-28))
-arrow(d,[(680,205),(750,205)],"zip",loff=(0,-28))
-arrow(d,[(950,205),(990,205)])
-# legend
-d.text((40*S,670*S),"Solid border: runs today.   Dashed border: wired in the code but needs build_scripts/supabase_client.py, which left the repo on 2025-12-10.",font=font("r",13),fill=MUTED)
-d.text((40*S,700*S),"The AI explanation of scores lives in a separate repo, Checkuvity-Verify.",font=font("r",13),fill=MUTED)
-save(im,"system-design.png")
-
-# ---------- 2. Signing pipeline ----------
+# ---------- Signing pipeline ----------
 W,H=1184,470
 im,d=canvas(W,H)
 header(d,"What happens to one file","Every upload gets its own key pair. Nothing can sign that file again later.",W)
